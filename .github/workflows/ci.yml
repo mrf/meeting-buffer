@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build debug
+        run: make build
+
+      - name: Build release
+        run: make release
+
+      - name: Verify binary exists
+        run: test -f .build/release/mtg
+
+      - name: Check help output
+        run: .build/release/mtg --help
+
+      - name: Check version/config output
+        run: .build/release/mtg --config
